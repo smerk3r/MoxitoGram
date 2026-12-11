@@ -1,0 +1,11 @@
+{
+  "appId": "dev.moxito.messenger",
+  "appName": "Moxito",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
