@@ -1,4 +1,4 @@
-name: Moxito v1.1.0 Android Release
+name: Moxito v1.1 Android Release
 
 on:
   push:
@@ -45,11 +45,11 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Publish v1.1.0 and attach APK
+      - name: Publish v1.1 and attach APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: Moxito v1.1.0
+          tag_name: v1.1
+          name: Moxito v1.1
           target_commitish: main
           generate_release_notes: true
           make_latest: true
