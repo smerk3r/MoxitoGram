@@ -19,13 +19,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Prepare app web files
+        run: |
+          mkdir -p www
+          cp index.html styles.css app.js www/
+          cp -r assets www/assets
 
       - name: Install dependencies
         run: npm install
