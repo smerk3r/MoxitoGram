@@ -1,0 +1,56 @@
+name: Moxito v1.1.0 Android Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare web app
+        run: |
+          mkdir -p www
+          cp index.html styles.css app.js www/
+          cp -r assets www/assets
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync Android project
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Publish v1.1.0 and attach APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: Moxito v1.1.0
+          target_commitish: main
+          generate_release_notes: true
+          make_latest: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk
