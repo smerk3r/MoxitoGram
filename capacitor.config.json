@@ -1,7 +1,7 @@
 {
   "appId": "dev.moxito.messenger",
   "appName": "Moxito",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
